@@ -1,0 +1,64 @@
+# مواعيدي — تطبيق تذكير ومواعيد
+
+تطبيق أندرويد عربي خفيف لتذكيرك بالمواعيد البعيدة: بعد شهر أو شهرين أو سنة. بدون إعلانات، بدون تتبّع، بدون حسابات — كل بياناتك محلية على جهازك.
+
+![التقويم](screenshots/calendar.png)
+![المواعيد](screenshots/reminders.png)
+![إضافة موعد](screenshots/add-reminder.png)
+
+## المزايا
+
+- **تقويم شبكي هجري وميلادي** في الصفحة الرئيسية، بزر تبديل بينهما (الهجري بتقويم أم القرى الرسمي من النظام).
+- **أيام المواعيد ملوّنة** بلون كل موعد، من لوحة ألوان واسعة بلا حد.
+- **انتقال سريع** لأي تاريخ، ويفتح نموذج موعد جديد تلقائياً بنفس اليوم.
+- **محوّل تاريخ** هجري ↔ ميلادي و**حساب مدة** (باقي كم يوم على أي تاريخ) تحت التقويم.
+- **قائمة مواعيد** بالسحب، مع تثبيت موعد في الأعلى، عدّاد أيام متبقية، وفلاتر (الكل/القادمة/المثبتة/المنتهية).
+- **تنبيه قبل الموعد** بمدة تختارها: قبل شهر، أسبوع، يوم، ساعة، أو عند الموعد، مع تكرار شهري أو سنوي.
+- **12 صوت منبه** جاهزاً داخل التطبيق (نغمات تنبيه بسيطة بدون موسيقى)، وإضافة صوت من جهازك، وزر تجربة، وصوت خاص لكل موعد.
+- خيار **يرن حتى لو الجهاز صامت** مع اهتزاز.
+- **إضافة الموعد بالصوت** بالعربية، مثل: «موعد أسنان بعد شهرين»، ويعبّي النموذج لتراجعه قبل الحفظ.
+- **ودجت** للشاشة الرئيسية بمقاسين: صغير 2×2 (أقرب موعد) وكبير 4×2 (أقرب ثلاثة مواعيد).
+- أي موعد يقبل **التعديل** في أي وقت: الاسم، التاريخ، الوقت، اللون، التنبيه، الصوت.
+- **نسخ احتياطي**: تصدير واستيراد المواعيد ملفاً.
+- زر رجوع واضح في كل صفحة.
+
+## المتطلبات
+
+- أندرويد 8 أو أحدث (API 26+).
+
+## البناء من المصدر
+
+تحتاج JDK 17 وAndroid SDK (build-tools 34.0.0 وplatform android-34):
+
+```bash
+export ANDROID_HOME=/path/to/android-sdk
+./build.sh
+```
+
+بدون مفتاح توقيع ينتج APK غير موقّع في `build/aligned.apk`. للتوقيع بمفتاحك الخاص:
+
+```bash
+export KEYSTORE_PATH=/path/to/your.keystore
+export KEYSTORE_PASSWORD=...
+export KEY_ALIAS=reminders
+export KEY_PASSWORD=...
+./build.sh
+```
+
+لا ترفع مفتاح التوقيع أو كلمات المرور إلى git أبداً؛ ملف `.gitignore` يستثنيها.
+
+أصوات المنبهات مولّدة بسكربت `generate_tones.py`.
+
+## الرخصة
+
+MIT — انظر ملف [LICENSE](LICENSE). Copyright © 2026 ابو محمد.
+
+---
+
+## Mawaidi — Reminders & Appointments (English)
+
+A lightweight Arabic Android app for long-term reminders: appointments a month, two months, or a year ahead. No ads, no tracking, no accounts — all data stays on your device.
+
+Features: a Hijri (Umm al-Qura) / Gregorian grid calendar as the home screen with appointment days colored per appointment from an unlimited color palette; quick jump to any date that opens a new-appointment form; a Hijri ↔ Gregorian date converter and a "days remaining" calculator; a swipe-to-open appointments list with pinning, day counters, and filters; alerts a month/week/day/hour before the appointment with monthly or yearly repeat; 12 built-in alarm tones (simple alert tones, no music) plus custom sounds from your device and a preview button; an option to ring even when the device is silent; Arabic voice entry (e.g. "dentist appointment in two months"); home-screen widgets in 2×2 and 4×2 sizes; full editing of any appointment; and backup export/import.
+
+Requires Android 8+ (API 26). Build with JDK 17 and the Android SDK (build-tools 34.0.0, platform android-34): set `ANDROID_HOME` and run `./build.sh`. Signing is optional via the `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` environment variables — never commit a keystore or passwords. Licensed under MIT; see [LICENSE](LICENSE).
