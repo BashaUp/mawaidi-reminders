@@ -685,8 +685,24 @@ public class MainActivity extends Activity {
         body.addView(perm);
 
         LinearLayout about = Ui.card(this);
-        about.addView(Ui.text(this, "عن التطبيق", 16, Ui.TEXT, true));
+        about.addView(Ui.text(this, "حول التطبيق", 16, Ui.TEXT, true));
         about.addView(Ui.text(this, "مواعيدي 1.0\nتذكير بالمواعيد البعيدة بالتقويمين الهجري والميلادي.\nبدون إعلانات ولا تتبع ولا حسابات، وبياناتك محلية على جهازك.", 13, Ui.MUTED, false));
+        Button contact = Ui.button(this, "تواصل معنا", Ui.EMERALD, Color.WHITE);
+        contact.setOnClickListener(v -> startActivity(new Intent(this, ContactActivity.class)));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
+        cp.setMargins(0, Ui.dp(this, 10), 0, Ui.dp(this, 4));
+        about.addView(contact, cp);
+        about.addView(Ui.text(this, "ملحوظة: لا تحتاج تسجيل الدخول في Google لإرسال رسالتك", 12, Ui.MUTED, false));
+        Button github = Ui.button(this, "GitHub", 0xFFEDF3F0, Ui.TEXT);
+        github.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://github.com/BashaUp/mawaidi-reminders")));
+            } catch (Exception e) { Toast.makeText(this, "تعذّر فتح الرابط", Toast.LENGTH_SHORT).show(); }
+        });
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(-1, -2);
+        gp.setMargins(0, Ui.dp(this, 10), 0, 0);
+        about.addView(github, gp);
         body.addView(about);
 
         root.addView(scrollWith(body), new LinearLayout.LayoutParams(-1, 0, 1));
