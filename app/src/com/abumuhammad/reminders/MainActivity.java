@@ -25,6 +25,7 @@ public class MainActivity extends Activity {
     private int viewYear, viewMonth; // in current mode calendar
     private String filter = "الكل";
     private float downX, downY;
+    private Updater updater;
 
     private static final int REQ_EXPORT = 41, REQ_IMPORT = 42;
 
@@ -57,6 +58,8 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         showScreen(screen);
+        if (updater == null) updater = new Updater(this);
+        updater.maybeResumeInstall();
     }
 
     private void initViewDate() {
@@ -687,6 +690,15 @@ public class MainActivity extends Activity {
         LinearLayout about = Ui.card(this);
         about.addView(Ui.text(this, "حول التطبيق", 16, Ui.TEXT, true));
         about.addView(Ui.text(this, "مواعيدي 1.0\nتذكير بالمواعيد البعيدة بالتقويمين الهجري والميلادي.\nبدون إعلانات ولا تتبع ولا حسابات، وبياناتك محلية على جهازك.", 13, Ui.MUTED, false));
+        Button update = Ui.button(this, "التحقق من التحديثات", Ui.EMERALD, Color.WHITE);
+        update.setOnClickListener(v -> {
+            if (updater == null) updater = new Updater(this);
+            updater.check();
+        });
+        LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(-1, -2);
+        up.setMargins(0, Ui.dp(this, 10), 0, Ui.dp(this, 4));
+        about.addView(update, up);
+        about.addView(Ui.text(this, "يفحص أحدث إصدار وينزّله داخل التطبيق ثم يفتح المثبّت.", 12, Ui.MUTED, false));
         Button contact = Ui.button(this, "تواصل معنا", Ui.EMERALD, Color.WHITE);
         contact.setOnClickListener(v -> startActivity(new Intent(this, ContactActivity.class)));
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
