@@ -2,9 +2,7 @@
 
 تطبيق أندرويد عربي خفيف لتذكيرك بالمواعيد البعيدة: بعد شهر أو شهرين أو سنة. بدون إعلانات، بدون تتبّع، بدون حسابات — كل بياناتك محلية على جهازك.
 
-![التقويم](screenshots/calendar.png)
-![المواعيد](screenshots/reminders.png)
-![إضافة موعد](screenshots/add-reminder.png)
+<img src="screenshots/calendar.jpg" alt="التقويم" width="240"> <img src="screenshots/reminders.jpg" alt="المواعيد" width="240"> <img src="screenshots/add-reminder.jpg" alt="إضافة موعد" width="240">
 
 ## المزايا
 
