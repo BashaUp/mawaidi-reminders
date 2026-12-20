@@ -31,31 +31,6 @@
 
 - أندرويد 8 أو أحدث (API 26+).
 
-## البناء من المصدر
-
-تحتاج JDK 17 وAndroid SDK (build-tools 34.0.0 وplatform android-34):
-
-```bash
-export ANDROID_HOME=/path/to/android-sdk
-./build.sh
-```
-
-بدون مفتاح توقيع ينتج APK غير موقّع في `build/aligned.apk`. للتوقيع بمفتاحك الخاص:
-
-```bash
-export KEYSTORE_PATH=/path/to/your.keystore
-export KEYSTORE_PASSWORD=...
-export KEY_ALIAS=reminders
-export KEY_PASSWORD=...
-./build.sh
-```
-
-لا ترفع مفتاح التوقيع أو كلمات المرور إلى git أبداً؛ ملف `.gitignore` يستثنيها.
-
-أصوات المنبهات مولّدة بسكربت `generate_tones.py`.
-
-عند نشر إصدار جديد على GitHub سمِّ ملف APK بصيغة `reminder-app-vc<versionCode>.apk` (مثل `reminder-app-vc7.apk`) أو اكتب `versionCode: 7` في وصف الإصدار، حتى يعرف التحديث داخل التطبيق أن النسخة أحدث قبل التنزيل.
-
 ## الرخصة
 
 MIT — انظر ملف [LICENSE](LICENSE). Copyright © 2026 ابو محمد.
@@ -68,4 +43,4 @@ A lightweight Arabic Android app for long-term reminders: appointments a month, 
 
 Features: a Hijri (Umm al-Qura) / Gregorian grid calendar as the home screen with appointment days colored per appointment from an unlimited color palette; quick jump to any date that opens a new-appointment form; a Hijri ↔ Gregorian date converter and a "days remaining" calculator; a swipe-to-open appointments list with pinning, day counters, and filters; alerts a month/week/day/hour before the appointment with monthly or yearly repeat; 12 built-in alarm tones (simple alert tones, no music) plus custom sounds from your device and a preview button; an option to ring even when the device is silent; Arabic voice entry (e.g. "dentist appointment in two months"); home-screen widgets in 2×2 and 4×2 sizes; full editing of any appointment; and backup export/import.
 
-Requires Android 8+ (API 26). Build with JDK 17 and the Android SDK (build-tools 34.0.0, platform android-34): set `ANDROID_HOME` and run `./build.sh`. Signing is optional via the `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` environment variables — never commit a keystore or passwords. Licensed under MIT; see [LICENSE](LICENSE).
+Requires Android 8+ (API 26). Licensed under MIT; see [LICENSE](LICENSE).
